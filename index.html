@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DATA STRUCTURE ALGORITHM</title>
+<style>
+:root {
+  --bg:#f5f5f5;
+  --card-bg:#ffffff;
+  --text-color:#333;
+  --primary:#ff9a9e;
+  --secondary:#fad0c4;
+  --accent:#a1c4fd;
+  --border-color:#e0e0e0;
+  --shadow:rgba(0,0,0,0.08);
+  --maxWidth:1200px;
+}
+
+/* GENERAL */
+*{box-sizing:border-box;}
+body,html{margin:0;font-family:'Inter',Arial,sans-serif;background:linear-gradient(135deg,#ffecd2,#fcb69f);color:var(--text-color);}
+main{max-width:var(--maxWidth);margin:auto;padding:24px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:24px;}
+section.card{background:var(--card-bg);border-radius:16px;padding:20px;box-shadow:0 6px 18px var(--shadow);display:flex;flex-direction:column;transition:transform 0.2s;}
+section.card:hover{transform:translateY(-4px);}
+section.card h3{margin-top:0;color:var(--accent);margin-bottom:12px;}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+.input{padding:10px 14px;border-radius:12px;border:1px solid var(--border-color);min-width:140px;transition:0.2s;}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 6px var(--accent);}
+.btn{padding:10px 16px;border:none;border-radius:12px;background:var(--primary);color:white;font-weight:600;cursor:pointer;transition:0.2s;}
+.btn:hover{transform:scale(1.05);box-shadow:0 4px 12px var(--shadow);}
+.btn.ghost{background:var(--card-bg);border:1px solid var(--border-color);color:var(--accent);}
+.btn.ghost:hover{background:var(--accent);color:white;}
+
+/* NODE STYLES */
+.visual-row{display:flex;gap:12px;padding:12px;min-height:120px;overflow-x:auto;}
+.node{padding:12px;border-radius:12px;background:linear-gradient(135deg,#ffe5ec,#fcd6d8);border:1px solid var(--border-color);min-width:40px;text-align:center;font-weight:600;transition:0.3s;}
+.node:hover{transform:scale(1.1) rotate(2deg);box-shadow:0 6px 16px var(--shadow);}
+.node.front{border-color:var(--accent);color:white;background:linear-gradient(135deg,#a1c4fd,#c2e9fb);}
+.node.rear{border-color:var(--primary);color:white;background:linear-gradient(135deg,#ff9a9e,#fad0c4);}
+.stack-box{display:flex;flex-direction:column-reverse;align-items:center;gap:12px;min-height:200px;}
+.tree-canvas{min-height:240px;}
+.tree-row{display:flex;justify-content:center;gap:50px;margin-bottom:16px;}
+.tree-node{padding:12px;border-radius:12px;background:linear-gradient(135deg,#ffe5ec,#fcd6d8);border:1px solid var(--border-color);min-width:40px;text-align:center;font-weight:600;transition:0.3s;}
+.tree-node:hover{transform:scale(1.1);box-shadow:0 6px 16px var(--shadow);}
+
+/* HEADER & NAV */
+header{position:sticky;top:0;z-index:100;display:flex;flex-direction:column;align-items:center;background:var(--card-bg);box-shadow:0 4px 12px var(--shadow);}
+header h1{margin:8px 0;color:var(--primary);}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;}
+nav a{text-decoration:none;color:var(--accent);font-weight:600;padding:6px 12px;border-radius:8px;transition:0.2s;}
+nav a:hover{background:var(--accent);color:white;}
+pre{background:#f9f9f9;padding:12px;border-radius:12px;overflow:auto;}
+footer{text-align:center;color:var(--text-color);margin-top:40px;padding-bottom:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DATA STRUCTURE ALGORITHM</h1>
+  <nav>
+    <a href="#array">Array</a>
+    <a href="#stack">Stack</a>
+    <a href="#queue">Queue</a>
+    <a href="#tree">Tree</a>
+    <a href="#overview">Overview</a>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#pseudocode">Pseudocode</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ARRAY -->
+  <section id="array" class="card">
+    <h3>Array Visualizer</h3>
+    <div class="controls">
+      <input id="arrayInput" class="input" placeholder="Enter value or comma-separated">
+      <button class="btn" onclick="arrayAdd()">Add</button>
+      <button class="btn" onclick="arrayRemove()">Remove</button>
+      <button class="btn ghost" onclick="arraySearch()">Search</button>
+      <button class="btn ghost" onclick="arrayClear()">Clear</button>
+    </div>
+    <div id="arrayBox" class="visual-row"></div>
+    <div id="arrayMsg" style="color:#666;"></div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="card">
+    <h3>Stack Visualizer</h3>
+    <div class="controls">
+      <input id="stackInput" class="input" placeholder="Enter value">
+      <button class="btn" onclick="stackPush()">Push</button>
+      <button class="btn" onclick="stackPop()">Pop</button>
+      <button class="btn ghost" onclick="stackPeek()">Peek</button>
+      <button class="btn ghost" onclick="stackClear()">Clear</button>
+    </div>
+    <div id="stackBox" class="stack-box"></div>
+    <div id="stackMsg" style="color:#666;"></div>
+  </section>
+
+  <!-- QUEUE -->
+  <section id="queue" class="card">
+    <h3>Queue Visualizer</h3>
+    <div class="controls">
+      <input id="queueInput" class="input" placeholder="Enter value">
+      <button class="btn" onclick="queueEnqueue()">Enqueue</button>
+      <button class="btn" onclick="queueDequeue()">Dequeue</button>
+      <button class="btn ghost" onclick="queuePeek()">Peek</button>
+      <button class="btn ghost" onclick="queueClear()">Clear</button>
+    </div>
+    <div id="queueBox" class="visual-row"></div>
+    <div id="queueMsg" style="color:#666;"></div>
+  </section>
+
+  <!-- TREE -->
+  <section id="tree" class="card">
+    <h3>Binary Tree Visualizer</h3>
+    <div class="controls">
+      <button class="btn" onclick="treeGenerate()">Generate</button>
+      <button class="btn" onclick="treeInorder()">Inorder</button>
+      <button class="btn" onclick="treePreorder()">Preorder</button>
+      <button class="btn" onclick="treePostorder()">Postorder</button>
+      <button class="btn ghost" onclick="treeClear()">Clear</button>
+    </div>
+    <div id="treeCanvas" class="tree-canvas"></div>
+    <div id="treeMsg" style="color:#666;"></div>
+  </section>
+
+  <!-- INFO SECTIONS -->
+  <section id="overview" class="card">
+    <h3>DSA Overview</h3>
+    <p>Data Structures & Algorithms are foundational tools for solving problems efficiently.</p>
+    <ul>
+      <li>Data Structures: Arrays, Stacks, Queues, Trees, Graphs</li>
+      <li>Algorithms: Searching, Sorting, Traversal</li>
+      <li>Efficiency measured using Big-O Notation</li>
+    </ul>
+  </section>
+
+  <section id="algorithms" class="card">
+    <h3>Algorithms</h3>
+    <ol>
+      <li>Linear Search</li>
+      <li>Binary Search</li>
+      <li>Bubble Sort</li>
+      <li>Selection Sort</li>
+      <li>Insertion Sort</li>
+      <li>Quick Sort</li>
+      <li>Merge Sort</li>
+      <li>BFS</li>
+      <li>DFS</li>
+      <li>Dijkstra's Algorithm</li>
+    </ol>
+  </section>
+
+  <section id="pseudocode" class="card">
+    <h3>Pseudocode</h3>
+    <pre>
+// Linear Search
+for i = 0 to n-1
+  if A[i] == key return i
+return -1
+
+// Binary Search
+low = 0, high = n-1
+while low <= high
+  mid = (low + high) // 2
+  if A[mid] == key return mid
+  if A[mid] < key then low = mid+1 else high = mid-1
+    </pre>
+  </section>
+</main>
+
+<footer>&copy; DATA STRUCTURE ALGORITHM</footer>
+
+<script>
+/* ---------------- Utility ---------------- */
+function showMsg(id,text,t=2200){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerText=text;
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>{el.innerText='';},t);
+}
+
+/* ---------------- Array ---------------- */
+const arrayData=[];
+function renderArray(){const box=document.getElementById('arrayBox');box.innerHTML='';
+arrayData.forEach((v,i)=>{const d=document.createElement('div');d.className='node';d.textContent=v;
+if(i===0)d.classList.add('front');if(i===arrayData.length-1)d.classList.add('rear');box.appendChild(d);});}
+function arrayAdd(){const raw=document.getElementById('arrayInput').value.trim();
+if(!raw){showMsg('arrayMsg','Type a value');return;}
+const parts=raw.split(',').map(x=>x.trim()).filter(Boolean);parts.forEach(p=>arrayData.push(p));
+document.getElementById('arrayInput').value='';renderArray();showMsg('arrayMsg',`Added ${parts.length} value(s)`);}
+function arrayRemove(){const raw=document.getElementById('arrayInput').value.trim();
+if(raw){const idx=arrayData.indexOf(raw);if(idx===-1){showMsg('arrayMsg',`Value "${raw}" not found`);return;}
+const removed=arrayData.splice(idx,1)[0];renderArray();showMsg('arrayMsg',`Removed: ${removed}`);}
+else{if(!arrayData.length){showMsg('arrayMsg','Array empty');return;}const removed=arrayData.pop();renderArray();showMsg('arrayMsg',`Popped: ${removed}`);}}
+function arraySearch(){const key=document.getElementById('arrayInput').value.trim();
+if(!key){showMsg('arrayMsg','Type value to search');return;}
+const idx=arrayData.indexOf(key);showMsg('arrayMsg',idx>=0?`Found at index ${idx}`:'Not found');}
+function arrayClear(){arrayData.length=0;renderArray();showMsg('arrayMsg','Cleared');}
+arrayData.push('1','2','3');renderArray();
+
+/* ---------------- Stack ---------------- */
+const STACK_LIMIT=10;const stack=[];
+function renderStack(){const box=document.getElementById('stackBox');box.innerHTML='';
+stack.forEach((v,i)=>{const d=document.createElement('div');d.className='node';d.style.minWidth='120px';d.style.background='linear-gradient(135deg,#ffd3b6,#ffaaa5)';d.textContent=v;
+if(i===stack.length-1)d.classList.add('rear');box.appendChild(d);});}
+function stackPush(){if(stack.length>=STACK_LIMIT){showMsg('stackMsg',`STACK OVERFLOW — Max ${STACK_LIMIT}`);return;}
+const v=document.getElementById('stackInput').value.trim();if(!v){showMsg('stackMsg','Type value to push');return;}
+stack.push(v);document.getElementById('stackInput').value='';renderStack();showMsg('stackMsg',`Pushed: ${v}`);}
+function stackPop(){const raw=document.getElementById('stackInput').value.trim();
+if(raw){const idx=stack.lastIndexOf(raw);if(idx===-1){showMsg('stackMsg',`Value "${raw}" not found`);return;}
+const removed=stack.splice(idx,1)[0];renderStack();showMsg('stackMsg',`Removed: ${removed}`);}
+else{if(!stack.length){showMsg('stackMsg','Stack empty');return;}const r=stack.pop();renderStack();showMsg('stackMsg',`Popped: ${r}`);}}
+function stackPeek(){if(!stack.length){showMsg('stackMsg','Stack empty');return;}showMsg('stackMsg',`Top: ${stack[stack.length-1]}`);}
+function stackClear(){stack.length=0;renderStack();showMsg('stackMsg','Cleared');}
+stack.push('A','B');renderStack();
+
+/* ---------------- Queue ---------------- */
+const queue=[];function renderQueue(){const box=document.getElementById('queueBox');box.innerHTML='';
+queue.forEach((v,i)=>{const d=document.createElement('div');d.className='node';d.style.background='linear-gradient(135deg,#c2e9fb,#a1c4fd)';d.textContent=v;
+if(i===0)d.classList.add('front');if(i===queue.length-1)d.classList.add('rear');box.appendChild(d);});}
+function queueEnqueue(){const v=document.getElementById('queueInput').value.trim();if(!v){showMsg('queueMsg','Type value');return;}
+queue.push(v);document.getElementById('queueInput').value='';renderQueue();showMsg('queueMsg',`Enqueued: ${v}`);}
+function queueDequeue(){const raw=document.getElementById('queueInput').value.trim();
+if(raw){const idx=queue.indexOf(raw);if(idx===-1){showMsg('queueMsg',`Value "${raw}" not found`);return;}
+const removed=queue.splice(idx,1)[0];renderQueue();showMsg('queueMsg',`Removed: ${removed}`);}
+else{if(!queue.length){showMsg('queueMsg','Queue empty');return;}const r=queue.shift();renderQueue();showMsg('queueMsg',`Dequeued: ${r}`);}}
+function queuePeek(){if(!queue.length){showMsg('queueMsg','Queue empty');return;}showMsg('queueMsg',`Front: ${queue[0]}`);}
+function queueClear(){queue.length=0;renderQueue();showMsg('queueMsg','Cleared');}
+queue.push('x','y');renderQueue();
+
+/* ---------------- Tree ---------------- */
+function TNode(v,l=null,r=null){return {val:String(v),left:l,right:r};} let treeRoot=null;
+function treeGenerate(){treeRoot=TNode(1,TNode(2,TNode(4),TNode(5)),TNode(3,TNode(6),TNode(7)));renderTree();showMsg('treeMsg','Tree generated');}
+function renderTree(){const canvas=document.getElementById('treeCanvas');canvas.innerHTML='';if(!treeRoot)return;
+const levels=[];const q=[{n:treeRoot,l:0}];while(q.length){const it=q.shift();if(!levels[it.l])levels[it.l]=[];levels[it.l].push(it.n.val);
+if(it.n.left)q.push({n:it.n.left,l:it.l+1});if(it.n.right)q.push({n:it.n.right,l:it.l+1});}
+levels.forEach(row=>{const r=document.createElement('div');r.className='tree-row';
+row.forEach(v=>{const n=document.createElement('div');n.className='tree-node';n.style.background='linear-gradient(135deg,#ffe5ec,#fcd6d8)';n.textContent=v;r.appendChild(n);});
+canvas.appendChild(r);});}
+function treeClear(){treeRoot=null;renderTree();showMsg('treeMsg','Cleared');}
+function highlightSeq(seq){const canvas=document.getElementById('treeCanvas');const map={};
+canvas.querySelectorAll('.tree-node').forEach(el=>{if(!map[el.textContent])map[el.textContent]=[];map[el.textContent].push(el);});
+let i=0;(function step(){if(i>=seq.length)return;const v=seq[i];const list=map[v]||[];const el=list.shift()||null;
+if(el){const oldBg=el.style.background;const oldColor=el.style.color;el.style.background='linear-gradient(90deg,#ffd166,#ff8fab)';
+el.style.color='#071026';el.style.transform='scale(1.1)';setTimeout(()=>{el.style.background=oldBg||'';el.style.color=oldColor||'';el.style.transform='';},500);}
+i++;setTimeout(step,600);})();}
+function treeInorder(){if(!treeRoot){showMsg('treeMsg','Generate tree first');return;}const seq=[];(function inorder(n){if(!n)return;inorder(n.left);seq.push(n.val);inorder(n.right);})(treeRoot);highlightSeq(seq);showMsg('treeMsg','Inorder');}
+function treePreorder(){if(!treeRoot){showMsg('treeMsg','Generate tree first');return;}const seq=[];(function pre(n){if(!n)return;seq.push(n.val);pre(n.left);pre(n.right);})(treeRoot);highlightSeq(seq);showMsg('treeMsg','Preorder');}
+function treePostorder(){if(!treeRoot){showMsg('treeMsg','Generate tree first');return;}const seq=[];(function post(n){if(!n)return;post(n.left);post(n.right);seq.push(n.val);})(treeRoot);highlightSeq(seq);showMsg('treeMsg','Postorder');}
+treeGenerate();
+
+/* ---------------- Keyboard shortcuts ---------------- */
+document.addEventListener('DOMContentLoaded',()=>{const arrIn=document.getElementById('arrayInput');
+const stkIn=document.getElementById('stackInput');const queIn=document.getElementById('queueInput');
+if(arrIn)arrIn.addEventListener('keydown',e=>{if(e.key==='Enter')arrayAdd();});
+if(stkIn)stkIn.addEventListener('keydown',e=>{if(e.key==='Enter')stackPush();});
+if(queIn)queIn.addEventListener('keydown',e=>{if(e.key==='Enter')queueEnqueue();});
+});
+</script>
+</body>
+</html>
